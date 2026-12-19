@@ -1,27 +1,148 @@
 import type { Metadata } from "next";
+import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { DriftingGridBackground } from './components/DriftingGridBackground';
-import { ToolHeader } from './components/ToolHeader';
+import { DriftingGridBackground } from "./components/DriftingGridBackground";
+import { ToolHeader } from "./components/ToolHeader";
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-editorial",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+const SITE_URL = "https://release-ready.devee-music.com";
 
 export const metadata: Metadata = {
-  title: "Release Ready",
-  description: "Crop your artwork exactly to 3000x3000 to fit distribution platforms perfectly.",
-    icons: [
-    { rel: 'icon', url: '/favicon-v2.ico' },
-    { rel: 'icon', url: '/favicon-48-v2.png', sizes: '48x48', type: 'image/png' },
-    { rel: 'icon', url: '/favicon-32-v2.png', sizes: '32x32', type: 'image/png' },
-    { rel: 'icon', url: '/favicon-192-v2.png', sizes: '192x192', type: 'image/png' },
-    { rel: 'icon', url: '/favicon-512-v2.png', sizes: '512x512', type: 'image/png' },
-    { rel: 'apple-touch-icon', url: '/favicon-512-v2.png', sizes: '512x512', type: 'image/png' },
+  metadataBase: new URL(SITE_URL),
+  title: "Release Ready — Free 3000×3000 Album Cover Cropper & Spotify Preview | deVee",
+  description:
+    "Free online 3000×3000 album cover resizer & cropper for Spotify, Apple Music, and DistroKid. Preview cover art live on streaming apps and export 9:16 Out Now story cards — 100% private in browser.",
+  keywords: [
+    "3000x3000 album cover",
+    "album cover resizer",
+    "spotify cover art maker",
+    "distrokid cover art size",
+    "apple music cover art cropper",
+    "square cover art 3000x3000",
+    "out now story maker",
+    "heic to 3000x3000 jpg",
+    "deVee tools",
   ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Release Ready by deVee",
+    title: "Release Ready — 3000×3000 Album Cover Maker & Spotify Preview",
+    description:
+      "Crop cover art to exact 3000×3000 sRGB for Spotify, Apple Music & DistroKid, preview on streaming apps, and export 9:16 Out Now stories instantly in your browser.",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Release Ready — 3000×3000 Album Cover Cropper & Streaming Preview",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Release Ready — 3000×3000 Album Cover Maker & Spotify Preview",
+    description:
+      "Free 3000×3000 cover art cropper for Spotify, Apple Music & DistroKid + instant 9:16 Out Now story card export.",
+    images: ["/twitter-image.png"],
+  },
+  icons: [
+    { rel: "icon", url: "/favicon-v2.ico" },
+    { rel: "icon", url: "/favicon-48-v2.png", sizes: "48x48", type: "image/png" },
+    { rel: "icon", url: "/favicon-32-v2.png", sizes: "32x32", type: "image/png" },
+    { rel: "icon", url: "/favicon-192-v2.png", sizes: "192x192", type: "image/png" },
+    { rel: "icon", url: "/favicon-512-v2.png", sizes: "512x512", type: "image/png" },
+    { rel: "apple-touch-icon", url: "/favicon-512-v2.png", sizes: "512x512", type: "image/png" },
+  ],
+};
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      name: "Release Ready",
+      url: SITE_URL,
+      applicationCategory: "MultimediaApplication",
+      operatingSystem: "Any (Web Browser)",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      description:
+        "Free browser-based 3000x3000 album cover cropper and streaming mockup previewer for Spotify, Apple Music, DistroKid, and 9:16 Instagram Out Now story cards.",
+      creator: {
+        "@type": "Organization",
+        name: "deVee Studio",
+        url: "https://www.devee-music.com",
+      },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What album cover size do Spotify, Apple Music, and DistroKid require?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Spotify, Apple Music, DistroKid, TuneCore, and most music distributors recommend a 1:1 square image at 3000×3000 pixels in sRGB JPG or PNG format.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can I convert an iPhone HEIC photo into a 3000×3000 album cover?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. Release Ready converts iPhone HEIC and HEIF photos directly in your browser and exports a clean 3000×3000 JPG or PNG ready for release.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Are my unreleased cover artworks uploaded to a server?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "No. All cropping, Spotify/Apple Music previews, and 9:16 story exports run 100% locally inside your browser.",
+          },
+        },
+      ],
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full">
-      <body className="relative min-h-full flex flex-col">
+    <html
+      lang="en"
+      className={`h-full ${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="relative min-h-full flex flex-col bg-black text-white antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <DriftingGridBackground />
         <div className="relative z-10 flex flex-col min-h-full">
           <ToolHeader />
