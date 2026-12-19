@@ -399,7 +399,7 @@ export default function ReleaseReadyApp() {
             /* ─────────────── ACTIVE EDITOR STATE ─────────────── */
             <>
               {/* DESKTOP ACTIVE EDITOR */}
-              <div className="relative z-10 hidden md:flex flex-col flex-1 justify-between px-12 py-9 min-h-0">
+              <div className="relative z-10 hidden md:flex flex-col flex-1 justify-between px-12 pt-11 pb-16 min-h-0">
                 {/* Clean Top Workspace Strip inside the Gold Frame */}
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3 min-w-0">
@@ -663,7 +663,7 @@ export default function ReleaseReadyApp() {
               </div>
 
               {/* MOBILE ACTIVE EDITOR (< 768px) */}
-              <div className="relative z-10 flex md:hidden flex-col flex-1 justify-between px-5 py-6 min-h-0 gap-2.5">
+              <div className="relative z-10 flex md:hidden flex-col flex-1 justify-between px-5 pt-8 pb-10 min-h-0 gap-2.5">
                 {/* Mobile Top Micro Utility Bar */}
                 <div className="flex items-center justify-between gap-2">
                   <button
