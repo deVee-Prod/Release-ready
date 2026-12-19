@@ -307,7 +307,7 @@ export default function ReleaseReadyApp() {
 
   return (
     <div
-      className="relative z-10 min-h-[100dvh] bg-[#000000] text-[#f4f4f6] flex flex-col"
+      className="relative z-10 h-[100dvh] bg-black text-[#f4f4f6] flex flex-col overflow-hidden"
       dir="ltr"
     >
       {/* Hidden shared file input */}
@@ -323,7 +323,7 @@ export default function ReleaseReadyApp() {
       {/* Full-viewport studio frame sitting cleanly beneath the untouched 72px ToolHeader */}
       <section
         aria-label="Release Ready Cover Art Studio"
-        className="h-[100dvh] min-h-[600px] w-full flex flex-col pt-[72px] px-3 pb-3 sm:px-5 sm:pb-5"
+        className="h-[100dvh] w-full flex flex-col pt-[72px] px-3 pb-3 sm:px-5 sm:pb-5"
       >
         <div
           onDragOver={(e) => {
@@ -909,62 +909,6 @@ export default function ReleaseReadyApp() {
           )}
         </div>
       </section>
-
-      {/* Discreet Below-the-Fold Specs & SEO Reference (zero clutter in the studio viewport) */}
-      <footer className="w-full bg-[#000000] border-t border-white/[0.07] px-6 py-14 sm:px-10">
-        <div className="max-w-5xl mx-auto space-y-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-5 rounded-[6px] bg-[#060609] border border-white/[0.08]">
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-amber-400/90 mb-2">
-                01 · Exact Distribution Spec
-              </div>
-              <h2 className="text-[15px] font-medium text-white mb-1.5">
-                3000 × 3000 px sRGB Master
-              </h2>
-              <p className="text-[12px] text-white/45 leading-relaxed">
-                Formatted to the exact square specification required by Spotify, Apple Music,
-                DistroKid, TuneCore, CD Baby, and Amuse — zero distortion, crisp JPG or PNG.
-              </p>
-            </div>
-            <div className="p-5 rounded-[6px] bg-[#060609] border border-white/[0.08]">
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-amber-400/90 mb-2">
-                02 · Streaming &amp; Story Previews
-              </div>
-              <h2 className="text-[15px] font-medium text-white mb-1.5">
-                Spotify, Apple Music &amp; 9:16 Story
-              </h2>
-              <p className="text-[12px] text-white/45 leading-relaxed">
-                Check how your cover reads inside Spotify Now Playing, 48px playlist rows, and
-                Apple Music before uploading — then export a matching 1080×1920 Out Now story card.
-              </p>
-            </div>
-            <div className="p-5 rounded-[6px] bg-[#060609] border border-white/[0.08]">
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-amber-400/90 mb-2">
-                03 · Private &amp; Instant
-              </div>
-              <h2 className="text-[15px] font-medium text-white mb-1.5">
-                100% Client-Side + iPhone HEIC
-              </h2>
-              <p className="text-[12px] text-white/45 leading-relaxed">
-                Your unreleased artwork never leaves your device. Supports JPG, PNG, WebP, and
-                direct iPhone HEIC photos with zero watermarks and no account required.
-              </p>
-            </div>
-          </div>
-
-          <div className="pt-6 border-t border-white/[0.07] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-white/35">
-            <span>Release Ready — Free Artist Cover Art Utility by deVee Studio</span>
-            <a
-              href="https://www.devee-music.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/50 hover:text-amber-400 transition-colors"
-            >
-              More Free Tools at devee-music.com →
-            </a>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
