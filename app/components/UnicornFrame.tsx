@@ -50,9 +50,9 @@ export function UnicornFrame({
       const parent = canvas.parentElement;
       if (!parent) return;
       const rect = parent.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = Math.max(1, Math.floor(rect.width));
       height = Math.max(1, Math.floor(rect.height));
+      dpr = Math.min(window.devicePixelRatio || 1, width < 640 ? 1.5 : 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
     };
@@ -90,6 +90,10 @@ export function UnicornFrame({
     let startTime = performance.now();
 
     const draw = (now: number) => {
+      if (document.hidden) {
+        rafId = requestAnimationFrame(draw);
+        return;
+      }
       const t = prefersReduced ? 0 : (now - startTime) * 0.001;
       const isHero = modeRef.current === 'hero';
       const isDrag = dragRef.current;

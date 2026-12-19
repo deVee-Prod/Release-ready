@@ -11,7 +11,6 @@ import {
   Check,
   ImagePlus,
 } from 'lucide-react';
-import { heicTo } from 'heic-to';
 import { UnicornFrame } from './components/UnicornFrame';
 import {
   CroppedArtworkDisplay,
@@ -119,6 +118,7 @@ export default function ReleaseReadyApp() {
         file.type === 'image/heic' ||
         file.type === 'image/heif'
       ) {
+        const { heicTo } = await import('heic-to');
         const converted = await heicTo({
           blob: file,
           type: 'image/jpeg',
