@@ -346,46 +346,34 @@ export default function ReleaseReadyApp() {
 
           {/* ─────────────── UPLOAD STATE ─────────────── */}
           {!isActive ? (
-            <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 sm:px-10">
-              {/* Quiet Flat Micro-Badge */}
-              <div className="px-2.5 py-1 rounded-[4px] bg-[#040407]/80 border border-white/[0.11] text-[10px] sm:text-[11px] text-white/60 tracking-wide mb-5">
-                <span className="text-amber-400 mr-1.5">•</span>
-                <span className="hidden sm:inline">3000 × 3000 · Spotify, Apple Music &amp; DistroKid</span>
-                <span className="sm:hidden">3000 × 3000 · Spotify &amp; Apple Spec</span>
-              </div>
+            <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-5 sm:px-10">
+              {/* Compact tool icon (Option 2 — clean, no pill/badge) */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/release-ready-icon.webp"
+                alt="Release Ready"
+                width={48}
+                height={48}
+                decoding="async"
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover mb-4 select-none"
+              />
 
-              {/* Mixed Neo-Grotesque + Editorial Serif Headline */}
-              <h1 className="text-[32px] sm:text-[52px] md:text-[58px] font-medium tracking-[-0.035em] leading-[1.05] text-white max-w-[680px]">
-                <span className="hidden sm:inline">
-                  Release-Ready Cover Art
-                  <br />
-                  in One{' '}
-                  <span className="font-editorial font-normal text-[58px] md:text-[66px] tracking-normal text-amber-50">
-                    Drop
-                  </span>
-                </span>
-                <span className="sm:hidden">
-                  Cover Art in
-                  <br />
-                  One{' '}
-                  <span className="font-editorial font-normal text-[38px] tracking-normal text-amber-50">
-                    Drop
-                  </span>
+              <h1 className="text-[32px] sm:text-[50px] md:text-[56px] font-medium tracking-[-0.035em] leading-[1.06] text-white">
+                Release{' '}
+                <span className="font-editorial font-normal text-[38px] sm:text-[56px] md:text-[64px] tracking-normal text-amber-50">
+                  Ready
                 </span>
               </h1>
 
-              {/* Single-line architectural subtitle */}
-              <p className="mt-3.5 text-[12px] sm:text-[14px] text-white/45 max-w-[440px] leading-relaxed">
-                Crop to 3000×3000 sRGB, preview live on Spotify &amp; Apple Music,
-                and export a 9:16 story — instant in browser.
+              <p className="mt-2.5 text-[12px] sm:text-[14px] text-white/45 max-w-[300px] sm:max-w-[380px] leading-snug">
+                3000×3000 cover art &amp; streaming preview.
               </p>
 
-              {/* Flat Sharp 5px Primary CTA — ZERO glow, ZERO rounded-full */}
               <button
                 type="button"
                 disabled={isLoadingFile}
                 onClick={() => fileInputRef.current?.click()}
-                className="mt-7 px-6 py-2.5 rounded-[5px] bg-[#f59e0b] hover:bg-[#fbbf24] active:bg-[#d97706] text-black text-[13px] font-semibold tracking-[-0.01em] transition-colors cursor-pointer disabled:opacity-60 flex items-center gap-2"
+                className="mt-6 px-6 py-2.5 rounded-[5px] bg-[#f59e0b] hover:bg-[#fbbf24] active:bg-[#d97706] text-black text-[13px] font-semibold tracking-[-0.01em] transition-colors cursor-pointer disabled:opacity-60 flex items-center gap-2"
               >
                 {isLoadingFile ? (
                   <>
@@ -397,10 +385,8 @@ export default function ReleaseReadyApp() {
                 )}
               </button>
 
-              <p className="mt-4 font-mono text-[10px] tracking-[0.14em] uppercase text-white/30">
-                {isDraggingFile
-                  ? 'Drop image to open studio'
-                  : 'JPG · PNG · WEBP · HEIC — or drop anywhere'}
+              <p className="mt-3.5 font-mono text-[9.5px] sm:text-[10px] tracking-[0.12em] uppercase text-white/30">
+                {isDraggingFile ? 'Drop image to open' : 'JPG · PNG · WEBP · HEIC'}
               </p>
 
               {errorMsg && (
