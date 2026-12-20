@@ -10,6 +10,7 @@ import {
   Stamp,
   Check,
   ImagePlus,
+  Upload,
 } from 'lucide-react';
 import { UnicornFrame } from './components/UnicornFrame';
 import {
@@ -373,7 +374,7 @@ export default function ReleaseReadyApp() {
                 type="button"
                 disabled={isLoadingFile}
                 onClick={() => fileInputRef.current?.click()}
-                className="mt-6 px-6 py-2.5 rounded-[5px] bg-[#f59e0b] hover:bg-[#fbbf24] active:bg-[#d97706] text-black text-[13px] font-semibold tracking-[-0.01em] transition-colors cursor-pointer disabled:opacity-60 flex items-center gap-2"
+                className="group mt-6 px-6 py-2.5 rounded-[5px] bg-gradient-to-b from-[#fbbf24] to-[#d97706] hover:from-[#fcd34d] hover:to-[#f59e0b] border border-amber-200/35 text-black text-[13px] font-semibold tracking-[-0.01em] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_2px_0_rgba(0,0,0,0.55),0_10px_22px_rgba(0,0,0,0.55)] hover:-translate-y-[1px] active:translate-y-[1px] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-150 cursor-pointer disabled:opacity-60 flex items-center gap-2"
               >
                 {isLoadingFile ? (
                   <>
@@ -381,7 +382,10 @@ export default function ReleaseReadyApp() {
                     Preparing image…
                   </>
                 ) : (
-                  'Upload artwork'
+                  <>
+                    <Upload className="w-4 h-4 stroke-[2.3] transition-transform duration-150 group-hover:-translate-y-[1px]" />
+                    Upload artwork
+                  </>
                 )}
               </button>
 
