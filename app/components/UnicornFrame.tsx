@@ -233,15 +233,16 @@ export function UnicornFrame({
       const targetX = pointerRef.current.active && !isMobile ? pointerRef.current.x : orbitX;
       const targetY = pointerRef.current.active && !isMobile ? pointerRef.current.y : orbitY;
 
-      smoothPointerRef.current.x += (targetX - smoothPointerRef.current.x) * 0.035;
-      smoothPointerRef.current.y += (targetY - smoothPointerRef.current.y) * 0.035;
+      const ease = pointerRef.current.active && !isMobile ? 0.16 : 0.045;
+      smoothPointerRef.current.x += (targetX - smoothPointerRef.current.x) * ease;
+      smoothPointerRef.current.y += (targetY - smoothPointerRef.current.y) * ease;
 
       const hx = smoothPointerRef.current.x * width;
       const hy = smoothPointerRef.current.y * height;
 
       // Trailing tail control point for curved ribbon wake
-      const tailX = (smoothPointerRef.current.x - 0.26) * width;
-      const tailY = (smoothPointerRef.current.y + 0.16) * height;
+      const tailX = (smoothPointerRef.current.x - 0.13) * width;
+      const tailY = (smoothPointerRef.current.y + 0.08) * height;
 
       ctx.save();
       ctx.scale(dpr, dpr);
@@ -260,11 +261,11 @@ export function UnicornFrame({
         4,
         hx - width * 0.06,
         hy + height * 0.04,
-        Math.max(width, height) * (isMobile ? 0.58 : 0.42)
+        Math.max(width, height) * (isMobile ? 0.52 : 0.21)
       );
-      gHead.addColorStop(0, `rgba(253, 224, 71, ${(0.14 * sweepScale).toFixed(3)})`);
-      gHead.addColorStop(0.24, `rgba(245, 158, 11, ${(0.08 * sweepScale).toFixed(3)})`);
-      gHead.addColorStop(0.58, `rgba(180, 83, 9, ${(0.025 * sweepScale).toFixed(3)})`);
+      gHead.addColorStop(0, `rgba(253, 224, 71, ${(0.095 * sweepScale).toFixed(3)})`);
+      gHead.addColorStop(0.24, `rgba(245, 158, 11, ${(0.05 * sweepScale).toFixed(3)})`);
+      gHead.addColorStop(0.58, `rgba(180, 83, 9, ${(0.015 * sweepScale).toFixed(3)})`);
       gHead.addColorStop(1, 'rgba(4, 4, 7, 0)');
       ctx.fillStyle = gHead;
       ctx.fillRect(0, 0, width, height);
@@ -276,10 +277,10 @@ export function UnicornFrame({
         8,
         tailX,
         tailY,
-        Math.max(width, height) * 0.42
+        Math.max(width, height) * (isMobile ? 0.36 : 0.19)
       );
-      gTail.addColorStop(0, `rgba(234, 88, 12, ${(0.05 * sweepScale).toFixed(3)})`);
-      gTail.addColorStop(0.55, `rgba(120, 53, 15, ${(0.015 * sweepScale).toFixed(3)})`);
+      gTail.addColorStop(0, `rgba(234, 88, 12, ${(0.032 * sweepScale).toFixed(3)})`);
+      gTail.addColorStop(0.55, `rgba(120, 53, 15, ${(0.009 * sweepScale).toFixed(3)})`);
       gTail.addColorStop(1, 'rgba(4, 4, 7, 0)');
       ctx.fillStyle = gTail;
       ctx.fillRect(0, 0, width, height);
@@ -338,24 +339,24 @@ export function UnicornFrame({
           }
 
           // Sweeping ASCII wake illumination in interior
-          const rx = (x - hx) / (width * (isMobile ? 0.34 : 0.22));
-          const ry = (y - hy) / (height * (isMobile ? 0.24 : 0.32));
+          const rx = (x - hx) / (width * (isMobile ? 0.32 : 0.115));
+          const ry = (y - hy) / (height * (isMobile ? 0.22 : 0.17));
           const dHead = Math.hypot(rx, ry);
 
           // Curved tail distance
-          const tx = (x - tailX) / (width * (isMobile ? 0.40 : 0.30));
-          const ty = (y - tailY) / (height * (isMobile ? 0.20 : 0.26));
+          const tx = (x - tailX) / (width * (isMobile ? 0.36 : 0.15));
+          const ty = (y - tailY) / (height * (isMobile ? 0.18 : 0.13));
           const dTail = Math.hypot(tx, ty);
 
           if (dHead < 1.12) {
-            const heroWakePeak = isMobile ? 0.30 : 0.38;
+            const heroWakePeak = isMobile ? 0.28 : 0.24;
             const wakeIntensity = Math.pow(Math.max(0, 1 - dHead / 1.12), 1.45) * (isHero ? heroWakePeak : 0.14) * (isDrag ? 1.3 : 1);
             if (wakeIntensity > alpha) {
               alpha = wakeIntensity;
               rgb = dHead < 0.38 ? '254, 249, 195' : dHead < 0.72 ? '251, 191, 36' : '217, 119, 6';
             }
           } else if (dTail < 1.0 && isHero) {
-            const tailIntensity = Math.pow(Math.max(0, 1 - dTail), 1.8) * (isMobile ? 0.10 : 0.13);
+            const tailIntensity = Math.pow(Math.max(0, 1 - dTail), 1.8) * (isMobile ? 0.09 : 0.08);
             if (tailIntensity > alpha) {
               alpha = tailIntensity;
               rgb = '180, 83, 9';
