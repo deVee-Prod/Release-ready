@@ -139,9 +139,9 @@ export function UnicornFrame({
         hy + height * 0.04,
         Math.max(width, height) * (isMobile ? 0.58 : 0.42)
       );
-      gHead.addColorStop(0, `rgba(253, 224, 71, ${(0.28 * sweepScale).toFixed(3)})`);
-      gHead.addColorStop(0.24, `rgba(245, 158, 11, ${(0.18 * sweepScale).toFixed(3)})`);
-      gHead.addColorStop(0.58, `rgba(180, 83, 9, ${(0.06 * sweepScale).toFixed(3)})`);
+      gHead.addColorStop(0, `rgba(253, 224, 71, ${(0.14 * sweepScale).toFixed(3)})`);
+      gHead.addColorStop(0.24, `rgba(245, 158, 11, ${(0.08 * sweepScale).toFixed(3)})`);
+      gHead.addColorStop(0.58, `rgba(180, 83, 9, ${(0.025 * sweepScale).toFixed(3)})`);
       gHead.addColorStop(1, 'rgba(4, 4, 7, 0)');
       ctx.fillStyle = gHead;
       ctx.fillRect(0, 0, width, height);
@@ -155,8 +155,8 @@ export function UnicornFrame({
         tailY,
         Math.max(width, height) * 0.42
       );
-      gTail.addColorStop(0, `rgba(234, 88, 12, ${(0.12 * sweepScale).toFixed(3)})`);
-      gTail.addColorStop(0.55, `rgba(120, 53, 15, ${(0.04 * sweepScale).toFixed(3)})`);
+      gTail.addColorStop(0, `rgba(234, 88, 12, ${(0.05 * sweepScale).toFixed(3)})`);
+      gTail.addColorStop(0.55, `rgba(120, 53, 15, ${(0.015 * sweepScale).toFixed(3)})`);
       gTail.addColorStop(1, 'rgba(4, 4, 7, 0)');
       ctx.fillStyle = gTail;
       ctx.fillRect(0, 0, width, height);
