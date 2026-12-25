@@ -27,7 +27,7 @@ const SITE_URL = "https://release-ready.devee-music.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Release Ready — 3000×3000 Album Cover Art Cropper | deVee",
+  title: "Release Ready — Free 3000×3000 Album Cover Art Cropper",
   description:
     "Crop and resize album cover art to exact 3000×3000 for Spotify, Apple Music & DistroKid. Live streaming preview and 9:16 Out Now story export, 100% private.",
   keywords: [
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "Release Ready by deVee",
+    siteName: "Release Ready",
     title: "Release Ready — 3000×3000 Album Cover Maker & Spotify Preview",
     description:
       "Crop cover art to exact 3000×3000 sRGB for Spotify, Apple Music & DistroKid, preview on streaming apps, and export 9:16 Out Now stories instantly in your browser.",
