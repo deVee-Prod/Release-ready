@@ -27,9 +27,9 @@ const SITE_URL = "https://release-ready.devee-music.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Release Ready — Free 3000×3000 Album Cover Cropper & Spotify Preview | deVee",
+  title: "Release Ready — 3000×3000 Album Cover Art Cropper | deVee",
   description:
-    "Free online 3000×3000 album cover resizer & cropper for Spotify, Apple Music, and DistroKid. Preview cover art live on streaming apps and export 9:16 Out Now story cards — 100% private in browser.",
+    "Crop and resize album cover art to exact 3000×3000 for Spotify, Apple Music & DistroKid. Live streaming preview and 9:16 Out Now story export, 100% private.",
   keywords: [
     "3000x3000 album cover",
     "album cover resizer",
@@ -90,54 +90,68 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://release-ready.devee-music.com/#website",
+      "name": "deVee Music",
+      "alternateName": "Release Ready by deVee",
+      "url": "https://release-ready.devee-music.com/"
+    },
+    {
       "@type": "SoftwareApplication",
-      name: "Release Ready",
-      url: SITE_URL,
-      applicationCategory: "MultimediaApplication",
-      operatingSystem: "Any (Web Browser)",
-      offers: {
+      "@id": "https://release-ready.devee-music.com/#app",
+      "name": "Release Ready",
+      "url": "https://release-ready.devee-music.com/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires modern HTML5 browser",
+      "isAccessibleForFree": true,
+      "offers": {
         "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
+        "price": "0",
+        "priceCurrency": "USD"
       },
-      description:
-        "Free browser-based 3000x3000 album cover cropper and streaming mockup previewer for Spotify, Apple Music, DistroKid, and 9:16 Instagram Out Now story cards.",
-      creator: {
+      "description": "Crop and resize album cover art to exact 3000×3000 for Spotify, Apple Music & DistroKid. Live streaming preview and 9:16 Out Now story export, 100% private.",
+      "featureList": [
+        "Exact 3000x3000 px sRGB square cover art export for Spotify, Apple Music, and DistroKid",
+        "Live streaming player, playlist thumbnail, and mobile lock-screen mockups",
+        "Instant 9:16 Out Now Instagram & TikTok story card generator",
+        "Supports JPG, PNG, WebP, and iPhone HEIC images",
+        "100% private in-browser canvas processing with zero uploads"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "deVee Music",
+        "url": "https://www.devee-music.com/"
+      },
+      "creator": {
         "@type": "Organization",
-        name: "deVee Studio",
-        url: "https://www.devee-music.com",
-      },
+        "name": "deVee Studio",
+        "url": "https://www.devee-music.com"
+      }
     },
     {
       "@type": "FAQPage",
-      mainEntity: [
+      "@id": "https://release-ready.devee-music.com/#faq",
+      "mainEntity": [
         {
           "@type": "Question",
-          name: "What album cover size do Spotify, Apple Music, and DistroKid require?",
-          acceptedAnswer: {
+          "name": "What album cover art size do Spotify, Apple Music, and DistroKid require?",
+          "acceptedAnswer": {
             "@type": "Answer",
-            text: "Spotify, Apple Music, DistroKid, TuneCore, and most music distributors recommend a 1:1 square image at 3000×3000 pixels in sRGB JPG or PNG format.",
-          },
+            "text": "Major streaming distributors recommend a perfect 1:1 square image at 3000x3000 pixels in sRGB JPEG or PNG format. Release Ready exports exact 3000x3000 artwork automatically."
+          }
         },
         {
           "@type": "Question",
-          name: "Can I convert an iPhone HEIC photo into a 3000×3000 album cover?",
-          acceptedAnswer: {
+          "name": "Can I preview how my cover art will look on Spotify before releasing?",
+          "acceptedAnswer": {
             "@type": "Answer",
-            text: "Yes. Release Ready converts iPhone HEIC and HEIF photos directly in your browser and exports a clean 3000×3000 JPG or PNG ready for release.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Are my unreleased cover artworks uploaded to a server?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "No. All cropping, Spotify/Apple Music previews, and 9:16 story exports run 100% locally inside your browser.",
-          },
-        },
-      ],
-    },
-  ],
+            "text": "Yes. Release Ready shows live Spotify, Apple Music, and playlist previews and lets you export a matching 9:16 Out Now story card in one click."
+          }
+        }
+      ]
+    }
+  ]
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
